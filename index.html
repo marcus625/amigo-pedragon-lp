@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programa Amigo Pedragon — Benefício Exclusivo ASPJ-PE</title>
+  <meta name="description" content="Membros da ASPJ-PE têm acesso a preços de fábrica na Chevrolet e benefícios exclusivos de pós-venda. Desconto direto + revisões com até 25% OFF.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#E1AA46',
+            'gold-dark': '#C48A2A',
+            'gold-light': '#EEC070',
+            'page-bg': '#0D0D0D',
+            'section-bg': '#131313',
+            'card-bg': '#181818',
+            'border-dim': '#252525',
+          },
+          fontFamily: {
+            cond: ['"Barlow Condensed"', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: #0D0D0D; color: #fff; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+
+    /* ── Gold gradient text ── */
+    .text-gold-grad {
+      background: linear-gradient(135deg, #EEC070 0%, #E1AA46 55%, #C48A2A 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Subtle gold glow on elements ── */
+    .glow-gold { box-shadow: 0 0 30px rgba(240,196,25,.18); }
+
+    /* ── Navbar blur ── */
+    #navbar { transition: background .3s, border-color .3s; }
+    #navbar.scrolled {
+      background: rgba(13,13,13,.92) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(240,196,25,.15);
+    }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      background: linear-gradient(135deg, #EEC070 0%, #E1AA46 60%, #C48A2A 100%);
+      color: #0D0D0D; font-weight: 800; cursor: pointer;
+      transition: box-shadow .2s, transform .2s, background .2s;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 8px 30px rgba(240,196,25,.45);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      border: 1px solid #333; color: #9CA3AF; cursor: pointer;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover { border-color: #666; color: #fff; }
+
+    /* ── Cards ── */
+    .card {
+      background: #181818; border: 1px solid #252525;
+      transition: border-color .3s, box-shadow .3s, transform .3s;
+    }
+    .card:hover {
+      border-color: #E1AA46;
+      box-shadow: 0 8px 40px rgba(240,196,25,.12);
+      transform: translateY(-4px);
+    }
+
+    /* ── Step number overlay ── */
+    .step-num {
+      background: linear-gradient(135deg, #E1AA46, #C48A2A);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; opacity: .18;
+    }
+
+    /* ── Prize cards ── */
+    .prize-card {
+      background: #181818; border: 2px solid #252525; cursor: pointer;
+      transition: border-color .25s, background .25s, box-shadow .25s;
+    }
+    .prize-card:hover, .prize-card.active {
+      border-color: #E1AA46;
+      background: #1A1800;
+      box-shadow: 0 0 30px rgba(240,196,25,.18);
+    }
+    .prize-card .check { display: none; }
+    .prize-card.active .check { display: flex; }
+    .prize-card .check-ring { border-color: #333; transition: border-color .2s; }
+    .prize-card.active .check-ring { border-color: #E1AA46; }
+
+    /* ── Form inputs ── */
+    .form-field {
+      background: #181818; border: 1px solid #252525; color: #fff;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-field:focus {
+      border-color: #E1AA46;
+      box-shadow: 0 0 0 3px rgba(240,196,25,.12);
+      outline: none;
+    }
+    .form-field::placeholder { color: #3D3D3D; }
+    .form-field option { background: #181818; color: #fff; }
+
+    /* Custom checkbox */
+    .custom-check { display: none; }
+    .check-label {
+      display: flex; align-items: flex-start; gap: 10px;
+      cursor: pointer; padding: 10px 12px;
+      border: 1px solid #252525; transition: border-color .2s, background .2s;
+    }
+    .check-label:hover { border-color: #444; }
+    .check-box {
+      width: 18px; height: 18px; border: 1.5px solid #444; flex-shrink: 0;
+      margin-top: 1px; transition: background .2s, border-color .2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .custom-check:checked + .check-label { border-color: #E1AA46; background: #1A1800; }
+    .custom-check:checked + .check-label .check-box {
+      background: #E1AA46; border-color: #E1AA46;
+    }
+
+    /* ── FAQ accordion ── */
+    .faq-item { border: 1px solid #252525; transition: border-color .25s; }
+    .faq-item.open { border-color: rgba(240,196,25,.4); }
+    .faq-body {
+      max-height: 0; overflow: hidden;
+      transition: max-height .35s cubic-bezier(.4,0,.2,1);
+    }
+    .faq-item.open .faq-body { max-height: 400px; }
+    .faq-arrow { transition: transform .3s; }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ── WhatsApp float ── */
+    .wa-float {
+      background: #22C55E;
+      box-shadow: 0 4px 18px rgba(34,197,94,.4);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 28px rgba(34,197,94,.6);
+    }
+
+    /* ── Gold separator line ── */
+    .gold-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #E1AA46 30%, #E1AA46 70%, transparent 100%);
+      opacity: .3;
+    }
+
+    /* ── 1. Reading progress bar ── */
+    #reading-bar {
+      position: fixed; top: 0; left: 0; z-index: 200;
+      height: 3px; width: 0%;
+      background: linear-gradient(90deg, #C48A2A 0%, #E1AA46 50%, #EEC070 100%);
+      pointer-events: none;
+      transition: width 80ms linear;
+    }
+
+    /* ── 2. Animated card shimmer border ── */
+    .card { position: relative; overflow: hidden; }
+    @keyframes card-shine {
+      from { background-position: 250% center; }
+      to   { background-position: -250% center; }
+    }
+    .card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg,
+        transparent 35%, rgba(225,170,70,.45) 50%, transparent 65%);
+      background-size: 250% 100%;
+      opacity: 0; pointer-events: none;
+      animation: card-shine 1.8s linear infinite;
+      transition: opacity .3s;
+    }
+    .card:hover::after { opacity: 1; }
+
+    /* ── 3. Diagonal section dividers ── */
+    .angle-in {
+      clip-path: polygon(0 2.5rem, 100% 0, 100% 100%, 0 100%);
+      margin-top: -2.5rem;
+      padding-top: calc(6rem + 2.5rem) !important;
+    }
+    .angle-in-rev {
+      clip-path: polygon(0 0, 100% 2.5rem, 100% 100%, 0 100%);
+      margin-top: -2.5rem;
+      padding-top: calc(6rem + 2.5rem) !important;
+    }
+
+    /* ── 4. Floating labels ── */
+    .float-group { position: relative; }
+    .float-input {
+      width: 100%; padding: 22px 16px 8px;
+      background: #181818; border: 1px solid #252525;
+      color: #fff; font-size: 14px; font-family: 'Inter', sans-serif;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .float-input:focus {
+      border-color: #E1AA46;
+      box-shadow: 0 0 0 3px rgba(225,170,70,.12);
+      outline: none;
+    }
+    .float-input::placeholder { color: transparent; }
+    .float-label {
+      position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+      color: #555; font-size: 13px; pointer-events: none;
+      transition: top .2s, transform .2s, font-size .2s, color .2s, letter-spacing .2s;
+    }
+    .float-input:focus ~ .float-label,
+    .float-input:not(:placeholder-shown) ~ .float-label {
+      top: 10px; transform: none; font-size: 10px;
+      color: #E1AA46; text-transform: uppercase;
+      letter-spacing: .1em; font-weight: 600;
+    }
+    .float-req { color: #E1AA46; }
+
+    /* ── 5. Toast notification ── */
+    #toast {
+      position: fixed; top: 28px; left: 50%; z-index: 300;
+      transform: translateX(-50%) translateY(-180px);
+      opacity: 0; pointer-events: none;
+      transition: transform .45s cubic-bezier(.34,1.56,.64,1), opacity .3s ease;
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1; pointer-events: auto;
+    }
+
+    /* ── 6. Typing / reveal hero headline ── */
+    @keyframes type-reveal {
+      from { clip-path: inset(0 100% 0 0); }
+      to   { clip-path: inset(0 0% 0 0); }
+    }
+    .type-reveal { animation: type-reveal 1s cubic-bezier(.4,0,.2,1) .5s both; }
+
+    /* ── 7. Social proof strip ── */
+    .proof-num {
+      background: linear-gradient(135deg, #EEC070, #E1AA46);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .btn-primary, .card, .wa-float { transition: none !important; }
+      .type-reveal { animation: none; }
+      .card::after { animation: none; }
+    }
+
+    /* ── Mobile menu ── */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+  </style>
+</head>
+<body>
+
+<!-- Reading progress bar -->
+<div id="reading-bar"></div>
+
+<!-- Toast notification -->
+<div id="toast">
+  <div class="flex items-center gap-4 px-6 py-4" style="background:#181818; border:1px solid #E1AA46; box-shadow: 0 8px 40px rgba(225,170,70,.25);">
+    <div class="w-9 h-9 flex items-center justify-center flex-shrink-0" style="background: rgba(225,170,70,.15); border: 1px solid rgba(225,170,70,.4);">
+      <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" style="color:#E1AA46">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+      </svg>
+    </div>
+    <div>
+      <p class="font-cond text-base font-800 text-white uppercase tracking-wide" style="font-family:'Barlow Condensed',sans-serif; font-weight:800;">Recebemos seu contato!</p>
+      <p class="text-xs mt-0.5" style="color:#9CA3AF;">Nossa equipe entra em contato em até 24h.</p>
+    </div>
+    <button onclick="closeToast()" class="ml-4 text-gray-600 hover:text-white transition-colors cursor-pointer flex-shrink-0">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 py-4">
+  <div class="max-w-7xl mx-auto px-5 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#hero" class="cursor-pointer">
+      <img src="Public/Logo Pedragon.png" alt="Programa Amigo Pedragon" class="h-10 w-auto">
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="hidden md:flex items-center gap-6">
+      <a href="#como-funciona" class="text-sm text-gray-400 hover:text-white transition-colors cursor-pointer">Como Funciona</a>
+      <a href="#beneficios" class="text-sm text-gray-400 hover:text-white transition-colors cursor-pointer">Benefícios</a>
+      <a href="#embaixador" class="text-sm text-gray-400 hover:text-white transition-colors cursor-pointer">Indique e Ganhe</a>
+      <a href="#faq" class="text-sm text-gray-400 hover:text-white transition-colors cursor-pointer">FAQ</a>
+      <a href="#formulario" class="btn-primary font-cond text-sm font-800 uppercase tracking-wider px-5 py-3">
+        Quero meu desconto
+      </a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button class="md:hidden text-gray-400 hover:text-white cursor-pointer p-1" onclick="toggleNav()" aria-label="Menu">
+      <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+      <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu dropdown -->
+  <div id="mobile-menu" class="md:hidden border-t border-gray-800 bg-page-bg bg-opacity-95 px-5 py-5">
+    <div class="flex flex-col gap-4">
+      <a href="#como-funciona" class="text-gray-300 hover:text-white py-1 cursor-pointer" onclick="closeNav()">Como Funciona</a>
+      <a href="#beneficios" class="text-gray-300 hover:text-white py-1 cursor-pointer" onclick="closeNav()">Benefícios</a>
+      <a href="#embaixador" class="text-gray-300 hover:text-white py-1 cursor-pointer" onclick="closeNav()">Indique e Ganhe</a>
+      <a href="#faq" class="text-gray-300 hover:text-white py-1 cursor-pointer" onclick="closeNav()">FAQ</a>
+      <a href="#formulario" class="btn-primary font-cond font-800 uppercase tracking-wider px-5 py-4 text-center mt-2" onclick="closeNav()">
+        Quero meu desconto
+      </a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════ -->
+<section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+
+  <!-- Background layers — image first, overlays por cima -->
+  <div class="absolute inset-0">
+    <!-- Imagem base -->
+    <img src="Public/BG Hero.jpg" alt="Chevrolet"
+         class="absolute inset-0 w-full h-full object-cover"
+         style="object-position: center center;">
+    <!-- Gradiente esquerda: protege área do texto -->
+    <div class="absolute inset-0" style="background: linear-gradient(90deg,
+      rgba(10,10,10,1)   0%,
+      rgba(10,10,10,.95) 30%,
+      rgba(10,10,10,.55) 55%,
+      rgba(10,10,10,.1)  80%,
+      rgba(10,10,10,.05) 100%);"></div>
+    <!-- Fade bottom -->
+    <div class="absolute bottom-0 left-0 right-0 h-48" style="background: linear-gradient(to top, #0D0D0D 0%, transparent 100%);"></div>
+    <!-- Fade top (suave) -->
+    <div class="absolute top-0 left-0 right-0 h-24" style="background: linear-gradient(to bottom, rgba(10,10,10,.6) 0%, transparent 100%);"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-5 pt-28 pb-16 w-full">
+    <div class="max-w-2xl">
+
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 border border-gold border-opacity-30 bg-gold bg-opacity-5 px-4 py-2 mb-7">
+        <span class="w-2 h-2 rounded-full bg-gold animate-pulse inline-block"></span>
+        <span class="font-cond text-xs font-700 text-gold uppercase tracking-[0.2em]">Amigo Pedragon | Benefício Exclusivo ASPJ-PE</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="font-cond font-900 uppercase leading-[0.92] mb-5">
+        <span class="block text-[clamp(2.4rem,6vw,5rem)] text-white">SEU CHEVROLET 0KM</span>
+        <span class="block text-[clamp(2.4rem,6vw,5rem)] text-gold-grad type-reveal">COM DESCONTO EXCLUSIVO</span>
+        <span class="block text-[clamp(2rem,5vw,4rem)] text-white">+ VANTAGENS PEDRAGON</span>
+      </h1>
+
+      <!-- Sub -->
+      <p class="text-lg text-gray-300 mb-2 max-w-xl font-light leading-relaxed">
+        Membros da <strong class="text-white font-600">ASPJ-PE</strong> têm acesso a preços de fábrica e benefícios que você não encontra em lugar nenhum.
+      </p>
+      <p class="text-sm text-gray-300 mb-9">
+        Desconto direto Chevrolet &nbsp;·&nbsp; Revisões com até 25% OFF &nbsp;·&nbsp; Atendimento prioritário em 48h
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="#formulario" class="btn-primary font-cond text-lg font-800 uppercase tracking-wider px-8 py-5 flex items-center justify-center gap-3">
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+          Quero Meu Atendimento Prioritário
+        </a>
+        <a href="#como-funciona" class="btn-outline font-cond text-base font-700 uppercase tracking-wider px-8 py-5 flex items-center justify-center gap-2">
+          Ou simule um modelo abaixo
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="flex flex-wrap gap-x-10 gap-y-4 mt-12 pt-10 border-t border-gray-800">
+        <div>
+          <div class="font-cond text-[2.4rem] font-900 text-gold leading-none counter" data-target="13500" data-prefix="R$" data-format="money">R$13.500</div>
+          <div class="text-[10px] uppercase tracking-[0.18em] text-gray-400 mt-1">Economia média</div>
+        </div>
+        <div>
+          <div class="font-cond text-[2.4rem] font-900 text-gold leading-none counter" data-target="100" data-suffix="%">100%</div>
+          <div class="text-[10px] uppercase tracking-[0.18em] text-gray-400 mt-1">Digital e sem burocracia</div>
+        </div>
+        <div>
+          <div class="font-cond text-[2.4rem] font-900 text-gold leading-none counter" data-target="48" data-suffix="h">48h</div>
+          <div class="text-[10px] uppercase tracking-[0.18em] text-gray-400 mt-1">Atendimento prioritário</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-700">
+    <span class="text-[10px] uppercase tracking-widest">Saiba mais</span>
+    <div class="w-px h-8 bg-gradient-to-b from-gray-600 to-transparent"></div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     COMO FUNCIONA
+════════════════════════════════════════════════ -->
+<section id="como-funciona" class="py-24 bg-section-bg relative angle-in">
+  <div class="gold-line mb-0 absolute top-0 left-0 right-0"></div>
+
+  <div class="max-w-7xl mx-auto px-5">
+
+    <!-- Header -->
+    <div class="text-center mb-16 reveal">
+      <span class="font-cond text-xs font-700 text-gold uppercase tracking-[0.2em]">Processo</span>
+      <h2 class="font-cond font-900 uppercase text-white mt-2 text-[clamp(2rem,4.5vw,3.5rem)] leading-tight">
+        Simples, Rápido e <span class="text-gold">100% Digital</span>
+      </h2>
+      <p class="text-gray-400 mt-3 max-w-lg mx-auto text-sm leading-relaxed">
+        Transformar seu sonho do Chevrolet 0km em realidade leva apenas 4 passos. Sem burocracia, sem complicação.
+      </p>
+    </div>
+
+    <!-- Steps grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 relative">
+
+      <!-- Desktop connector -->
+      <div class="hidden lg:block absolute top-14 left-[14%] right-[14%] h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent z-0 pointer-events-none"></div>
+
+      <!-- Step 1 -->
+      <div class="card p-6 relative z-10 reveal">
+        <div class="font-cond text-[5rem] font-900 step-num leading-none select-none mb-1">01</div>
+        <div class="w-10 h-10 border border-gold border-opacity-30 bg-gold bg-opacity-5 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <h3 class="font-cond text-lg font-800 text-white uppercase tracking-wide mb-2">Solicite Sua Carta</h3>
+        <p class="text-xs text-gray-400 leading-relaxed">
+          Como membro da <strong class="text-gray-300">ASPJ-PE</strong>, solicite sua Carta de Desconto ao RH da entidade. O portal emite sua carta em minutos, sem custo.
+        </p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="card p-6 relative z-10 reveal" style="transition-delay:.1s">
+        <div class="font-cond text-[5rem] font-900 step-num leading-none select-none mb-1">02</div>
+        <div class="w-10 h-10 border border-gold border-opacity-30 bg-gold bg-opacity-5 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+        </div>
+        <h3 class="font-cond text-lg font-800 text-white uppercase tracking-wide mb-2">Fale com a Pedragon</h3>
+        <p class="text-xs text-gray-400 leading-relaxed">
+          Entre em contato com sua Carta. Nosso consultor tira todas as dúvidas, mostra os modelos disponíveis e agenda seu test drive.
+        </p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="card p-6 relative z-10 reveal" style="transition-delay:.2s">
+        <div class="font-cond text-[5rem] font-900 step-num leading-none select-none mb-1">03</div>
+        <div class="w-10 h-10 border border-gold border-opacity-30 bg-gold bg-opacity-5 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0zM2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+        </div>
+        <h3 class="font-cond text-lg font-800 text-white uppercase tracking-wide mb-2">Escolha Seu Chevrolet</h3>
+        <p class="text-xs text-gray-400 leading-relaxed">
+          Rode, sinta, compare. A Carta Bônus é cumulativa com outras ofertas — negocie livremente para o melhor desconto possível.
+        </p>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="card p-6 relative z-10 reveal" style="transition-delay:.3s">
+        <div class="font-cond text-[5rem] font-900 step-num leading-none select-none mb-1">04</div>
+        <div class="w-10 h-10 border border-gold border-opacity-30 bg-gold bg-opacity-5 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 class="font-cond text-lg font-800 text-white uppercase tracking-wide mb-2">Saia com Seu 0KM</h3>
+        <p class="text-xs text-gray-400 leading-relaxed">
+          Apresente a carta + comprovante de vínculo (holerite ou carteira). Pronto — carro novo com o melhor preço e vantagens Pedragon de pós-venda.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     ECONOMY HIGHLIGHT
+════════════════════════════════════════════════ -->
+<section class="py-24 relative overflow-hidden angle-in-rev" id="economia">
+  <!-- Parallax background — maior que a seção para ter espaço de mover -->
+  <div class="parallax-bg absolute left-0 right-0"
+       style="top: -20%; height: 140%;
+              background-image: url('Public/26CHTR45008.jpg');
+              background-size: cover;
+              background-position: center;
+              will-change: transform;">
+  </div>
+  <!-- Dark overlay -->
+  <div class="absolute inset-0" style="background: rgba(8,8,8,.82);"></div>
+  <!-- Gold vignette top/bottom -->
+  <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, rgba(13,13,13,.6) 0%, transparent 30%, transparent 70%, rgba(13,13,13,.6) 100%);"></div>
+
+  <div class="max-w-5xl mx-auto px-5">
+    <div class="reveal flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 text-center md:text-left">
+
+      <div>
+        <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-1">Preço de mercado</p>
+        <p class="font-cond text-3xl font-700 text-gray-300 line-through">R$ 130.000</p>
+      </div>
+
+      <div class="font-cond text-4xl font-900 text-gold hidden md:block">→</div>
+      <div class="font-cond text-2xl font-900 text-gold md:hidden">↓</div>
+
+      <div>
+        <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-1">Seu preço Amigo Pedragon</p>
+        <p class="font-cond text-3xl font-700 text-white">R$ 116.500</p>
+      </div>
+
+      <div class="hidden md:block w-px h-16 bg-gray-600"></div>
+      <div class="md:hidden w-16 h-px bg-gray-600"></div>
+
+      <div>
+        <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-1">Você economiza</p>
+        <p class="font-cond leading-none font-900 text-gold counter" data-target="13500" data-prefix="R$" data-format="money" style="font-size: clamp(3.5rem,9vw,6rem);">R$13.500</p>
+        <p class="text-[10px] text-gray-500 mt-1">*Exemplo real com Tracker Turbo</p>
+      </div>
+    </div>
+
+    <div class="mt-10 text-center reveal">
+      <a href="#formulario" class="btn-primary font-cond text-base font-800 uppercase tracking-wider px-10 py-4 inline-flex items-center gap-3">
+        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+        </svg>
+        Quero Essa Economia
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     BENEFÍCIOS PEDRAGON
+════════════════════════════════════════════════ -->
+<section id="beneficios" class="py-24 bg-section-bg relative angle-in">
+  <div class="gold-line absolute top-0 left-0 right-0"></div>
+
+  <div class="max-w-7xl mx-auto px-5">
+
+    <!-- Header -->
+    <div class="text-center mb-16 reveal">
+      <span class="font-cond text-xs font-700 text-gold uppercase tracking-[0.2em]">Pós-venda</span>
+      <h2 class="font-cond font-900 uppercase text-white mt-2 text-[clamp(1.8rem,4vw,3.2rem)] leading-tight">
+        Vantagens Exclusivas que Você<br><span class="text-gold">Só Encontra na Pedragon</span>
+      </h2>
+      <p class="text-gray-400 mt-3 max-w-lg mx-auto text-sm leading-relaxed">
+        O desconto Chevrolet é apenas o começo. Após a compra, oferecemos benefícios contínuos que transformam a experiência de quem compra conosco.
+      </p>
+    </div>
+
+    <!-- Cards 2×2 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Card 1 – Revisões -->
+      <div class="card p-8 reveal">
+        <div class="w-12 h-12 border border-gold border-opacity-30 bg-gold bg-opacity-5 flex items-center justify-center mb-6">
+          <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/>
+          </svg>
+        </div>
+        <h3 class="font-cond text-2xl font-800 text-white uppercase mb-2">Cuidamos do Seu Carro do Jeito Certo</h3>
+        <p class="text-xs text-gray-400 leading-relaxed mb-5">Mantemos seu Chevrolet sempre novo, com descontos que crescem conforme você confia mais em nós.</p>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between bg-card-bg border border-border-dim px-4 py-3">
+            <span class="text-sm text-gray-300">1ª Revisão</span>
+            <span class="font-cond text-xl font-800 text-gold">15% OFF</span>
+          </div>
+          <div class="flex items-center justify-between bg-card-bg border border-border-dim px-4 py-3">
+            <span class="text-sm text-gray-300">2ª Revisão</span>
+            <span class="font-cond text-xl font-800 text-gold">20% OFF</span>
+          </div>
+          <div class="flex items-center justify-between bg-card-bg border-l-2 border-l-gold border border-border-dim px-4 py-3">
+            <span class="text-sm text-gray-300">3ª Revisão em diante</span>
+            <span class="font-cond text-xl font-800 text-gold">25% OFF</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 – Acessórios -->
+      <div class="card p-8 reveal" style="transition-delay:.1s">
+        <div class="w-12 h-12 border border-gold border-opacity-30 bg-gold bg-opacity-5 flex items-center justify-center mb-6">
+          <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3zM6 6h.008v.008H6V6z"/>
+          </svg>
+        </div>
+        <h3 class="font-cond text-2xl font-800 text-white uppercase mb-2">Personalize com Economia</h3>
+        <p class="text-xs text-gray-400 leading-relaxed mb-6">Rodão, som, proteção, segurança. Tudo com preço especial para quem compra o carro com a gente.</p>
+        <div class="bg-card-bg border border-border-dim p-6 flex items-center gap-5">
+          <span class="font-cond text-[4rem] font-900 text-gold leading-none">15%</span>
+          <div>
+            <div class="font-cond text-xl font-700 text-white uppercase">OFF em todos os</div>
+            <div class="text-sm text-gray-400">acessórios originais Chevrolet</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 – Atendimento -->
+      <div class="card p-8 reveal" style="transition-delay:.2s">
+        <div class="w-12 h-12 border border-gold border-opacity-30 bg-gold bg-opacity-5 flex items-center justify-center mb-6">
+          <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 class="font-cond text-2xl font-800 text-white uppercase mb-2">Seu Tempo é Nossa Prioridade</h3>
+        <p class="text-xs text-gray-400 leading-relaxed mb-6">Não queremos que você fique sem seu carro. Se precisar de revisão, a gente encaixa você rápido.</p>
+        <div class="bg-card-bg border border-border-dim p-6 flex items-center gap-5">
+          <span class="font-cond text-[4rem] font-900 text-gold leading-none">48h</span>
+          <div>
+            <div class="font-cond text-xl font-700 text-white uppercase">Atendimento</div>
+            <div class="text-sm text-gray-400">garantido após solicitação</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 – Indicações -->
+      <div class="card p-8 reveal" style="transition-delay:.3s">
+        <div class="w-12 h-12 border border-gold border-opacity-30 bg-gold bg-opacity-5 flex items-center justify-center mb-6">
+          <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
+          </svg>
+        </div>
+        <h3 class="font-cond text-2xl font-800 text-white uppercase mb-2">Indique e Ganhe</h3>
+        <p class="text-xs text-gray-400 leading-relaxed mb-5">Quando você indica alguém que compra conosco, você escolhe seu prêmio — sem limite de indicações:</p>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-card-bg border border-border-dim p-4 text-center">
+            <div class="font-cond text-[1.8rem] font-900 text-gold leading-none">R$250</div>
+            <div class="text-[11px] text-gray-400 mt-1 leading-tight">via PIX<br>na hora</div>
+          </div>
+          <div class="bg-card-bg border border-gold border-opacity-25 p-4 text-center">
+            <div class="font-cond text-[1.8rem] font-900 text-gold leading-none">R$400</div>
+            <div class="text-[11px] text-gray-400 mt-1 leading-tight">em Crédito<br>sem validade</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     PROGRAMA EMBAIXADOR
+════════════════════════════════════════════════ -->
+<section id="embaixador" class="py-24 bg-page-bg relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 50% 70% at 20% 50%, rgba(240,196,25,.05) 0%, transparent 70%);"></div>
+
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
+
+      <!-- Left: Info -->
+      <div class="reveal">
+        <span class="font-cond text-xs font-700 text-gold uppercase tracking-[0.2em]">Programa Embaixador</span>
+        <h2 class="font-cond font-900 uppercase text-white mt-2 text-[clamp(1.8rem,4vw,3.2rem)] leading-tight">
+          Indique e Seja<br><span class="text-gold">Recompensado</span>
+        </h2>
+        <p class="text-gray-400 mt-4 mb-8 text-sm leading-relaxed max-w-md">
+          Acreditamos no poder da recomendação genuína. Se você tem seu Chevrolet com a gente e indica um amigo, colega ou familiar, a gente quer recompensar você.
+        </p>
+
+        <!-- Steps list -->
+        <div class="space-y-3 mb-8">
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 border border-gold border-opacity-35 bg-gold bg-opacity-8 flex-shrink-0 flex items-center justify-center mt-0.5">
+              <span class="font-cond text-xs font-800 text-gold">1</span>
+            </div>
+            <p class="text-sm text-gray-300 pt-1">Você indica alguém que conhece</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 border border-gold border-opacity-35 bg-gold bg-opacity-8 flex-shrink-0 flex items-center justify-center mt-0.5">
+              <span class="font-cond text-xs font-800 text-gold">2</span>
+            </div>
+            <p class="text-sm text-gray-300 pt-1">Essa pessoa compra com a Pedragon apresentando sua indicação</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 border border-gold border-opacity-35 bg-gold bg-opacity-8 flex-shrink-0 flex items-center justify-center mt-0.5">
+              <span class="font-cond text-xs font-800 text-gold">3</span>
+            </div>
+            <p class="text-sm text-gray-300 pt-1">Após o faturamento do veículo, a indicação é validada</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 border border-gold border-opacity-35 bg-gold bg-opacity-8 flex-shrink-0 flex items-center justify-center mt-0.5">
+              <span class="font-cond text-xs font-800 text-gold">4</span>
+            </div>
+            <p class="text-sm text-gray-300 pt-1">Você escolhe seu prêmio e recebe</p>
+          </div>
+        </div>
+
+        <!-- Rules -->
+        <div class="space-y-3">
+          <div class="flex items-start gap-3">
+            <svg class="w-4 h-4 text-gold flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <p class="text-xs text-gray-500">Sem limite de indicações — você pode indicar quantas pessoas quiser.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <svg class="w-4 h-4 text-gold flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <p class="text-xs text-gray-500">Você pode misturar prêmios: uma indicação em PIX, outra em Crédito.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <svg class="w-4 h-4 text-gold flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <p class="text-xs text-gray-500">O crédito não expira e pode ser usado a qualquer momento na Pedragon.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <svg class="w-4 h-4 text-gold flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <p class="text-xs text-gray-500">A indicação é registrada assim que o novo cliente apresenta seu nome no atendimento.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Prize cards -->
+      <div class="reveal space-y-5" style="transition-delay:.15s">
+        <p class="font-cond text-xs font-700 text-gray-500 uppercase tracking-[0.2em] text-center">Escolha seu prêmio</p>
+
+        <!-- Option A -->
+        <div class="prize-card p-7" onclick="selectPrize(this)">
+          <div class="flex items-start justify-between mb-5">
+            <div>
+              <span class="font-cond text-[10px] text-gray-500 uppercase tracking-widest">Opção A</span>
+              <div class="font-cond font-900 text-gold leading-none mt-1" style="font-size:3.2rem">R$ 250,00</div>
+              <div class="font-cond text-lg font-700 text-white uppercase">via PIX</div>
+            </div>
+            <div class="check-ring w-8 h-8 border-2 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+              <svg class="check w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+          </div>
+          <ul class="space-y-2">
+            <li class="flex items-center gap-2 text-sm text-gray-400"><span class="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0"></span>Dinheiro na sua conta imediatamente</li>
+            <li class="flex items-center gap-2 text-sm text-gray-400"><span class="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0"></span>Sem limites de uso</li>
+            <li class="flex items-center gap-2 text-sm text-gray-400"><span class="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0"></span>Ideal para quem quer liquidez imediata</li>
+          </ul>
+        </div>
+
+        <!-- OR -->
+        <div class="flex items-center gap-4">
+          <div class="flex-1 h-px bg-gray-800"></div>
+          <span class="font-cond text-sm font-700 text-gray-600 uppercase">ou</span>
+          <div class="flex-1 h-px bg-gray-800"></div>
+        </div>
+
+        <!-- Option B -->
+        <div class="prize-card p-7" onclick="selectPrize(this)">
+          <div class="flex items-start justify-between mb-5">
+            <div>
+              <span class="font-cond text-[10px] text-gray-500 uppercase tracking-widest">Opção B</span>
+              <div class="font-cond font-900 text-gold leading-none mt-1" style="font-size:3.2rem">R$ 400,00</div>
+              <div class="font-cond text-lg font-700 text-white uppercase">em Crédito</div>
+            </div>
+            <div class="check-ring w-8 h-8 border-2 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+              <svg class="check w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+          </div>
+          <ul class="space-y-2">
+            <li class="flex items-center gap-2 text-sm text-gray-400"><span class="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0"></span>Sem data de validade</li>
+            <li class="flex items-center gap-2 text-sm text-gray-400"><span class="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0"></span>Acumula indicações</li>
+            <li class="flex items-center gap-2 text-sm text-gray-400"><span class="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0"></span>Ideal para quem planeja trocar de carro em breve</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     SOCIAL PROOF
+════════════════════════════════════════════════ -->
+<section class="py-14 bg-page-bg angle-in border-y" style="border-color:#1E1E1E;">
+  <div class="max-w-5xl mx-auto px-5">
+    <p class="text-center text-[10px] text-gray-600 uppercase tracking-[0.25em] mb-8">Confiança e reconhecimento</p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center reveal">
+
+      <div class="flex flex-col items-center gap-2">
+        <div class="w-10 h-10 border border-gold border-opacity-30 flex items-center justify-center mb-1" style="background: rgba(225,170,70,.06);">
+          <svg class="w-5 h-5" fill="none" stroke="#E1AA46" viewBox="0 0 24 24" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+          </svg>
+        </div>
+        <div class="font-cond text-2xl font-900 proof-num">Parceiro</div>
+        <div class="text-[11px] text-gray-500 leading-tight">Oficial Chevrolet</div>
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <div class="w-10 h-10 border border-gold border-opacity-30 flex items-center justify-center mb-1" style="background: rgba(225,170,70,.06);">
+          <svg class="w-5 h-5" fill="none" stroke="#E1AA46" viewBox="0 0 24 24" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </div>
+        <div class="font-cond text-2xl font-900 proof-num">100%</div>
+        <div class="text-[11px] text-gray-500 leading-tight">Seguro — LGPD</div>
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <div class="w-10 h-10 border border-gold border-opacity-30 flex items-center justify-center mb-1" style="background: rgba(225,170,70,.06);">
+          <svg class="w-5 h-5" fill="none" stroke="#E1AA46" viewBox="0 0 24 24" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div class="font-cond text-2xl font-900 proof-num counter" data-target="48" data-suffix="h">48h</div>
+        <div class="text-[11px] text-gray-500 leading-tight">Resposta garantida</div>
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <div class="w-10 h-10 border border-gold border-opacity-30 flex items-center justify-center mb-1" style="background: rgba(225,170,70,.06);">
+          <svg class="w-5 h-5" fill="none" stroke="#E1AA46" viewBox="0 0 24 24" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+        </div>
+        <div class="font-cond text-2xl font-900 proof-num">25%</div>
+        <div class="text-[11px] text-gray-500 leading-tight">OFF máximo em revisões</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     FORMULÁRIO
+════════════════════════════════════════════════ -->
+<section id="formulario" class="py-24 bg-section-bg relative">
+  <div class="gold-line absolute top-0 left-0 right-0"></div>
+
+  <div class="max-w-3xl mx-auto px-5">
+
+    <!-- Header -->
+    <div class="text-center mb-12 reveal">
+      <span class="font-cond text-xs font-700 text-gold uppercase tracking-[0.2em]">Ative seu benefício</span>
+      <h2 class="font-cond font-900 uppercase text-white mt-2 text-[clamp(1.8rem,4vw,3.2rem)] leading-tight">
+        Ative Seu Benefício<br><span class="text-gold">Amigo Pedragon Agora</span>
+      </h2>
+      <p class="text-gray-400 mt-3 text-sm">
+        Preencha os dados abaixo para que nosso consultor entre em contato com você em até 24 horas.
+      </p>
+    </div>
+
+    <!-- Form -->
+    <form id="lead-form" class="reveal space-y-5" onsubmit="handleSubmit(event)" novalidate>
+
+      <!-- Nome -->
+      <div class="float-group">
+        <input id="nome" name="nome" type="text" required placeholder=" " class="float-input">
+        <label for="nome" class="float-label">Nome completo <span class="float-req">*</span></label>
+        <p class="text-xs text-red-500 mt-1 hidden" id="nome-err">Campo obrigatório</p>
+      </div>
+
+      <!-- CPF / Matrícula toggle -->
+      <div>
+        <label class="block text-xs font-600 text-gray-400 uppercase tracking-widest mb-2">
+          CPF ou Matrícula <span class="text-gold">*</span>
+        </label>
+        <div class="flex gap-3 mb-3">
+          <button type="button" id="btn-cpf" onclick="toggleIdType('cpf')"
+                  class="font-cond text-xs font-700 uppercase tracking-wider px-4 py-2 border border-gold bg-gold text-page-bg transition-all">
+            CPF
+          </button>
+          <button type="button" id="btn-mat" onclick="toggleIdType('matricula')"
+                  class="font-cond text-xs font-700 uppercase tracking-wider px-4 py-2 border border-border-dim text-gray-400 transition-all">
+            Matrícula/ID
+          </button>
+        </div>
+        <div class="float-group">
+          <input id="id-field" name="identificacao" type="text" required placeholder=" " class="float-input">
+          <label for="id-field" class="float-label" id="id-label">CPF <span class="float-req">*</span></label>
+        </div>
+        <p class="text-[10px] text-gray-600 mt-1.5">Se sua entidade permitir, use CPF. Caso contrário, use sua matrícula/ID.</p>
+        <p class="text-xs text-red-500 mt-1 hidden" id="id-err">Campo obrigatório</p>
+      </div>
+
+      <!-- Telefone + Email side by side -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div class="float-group">
+          <input id="telefone" name="telefone" type="tel" required placeholder=" " class="float-input">
+          <label for="telefone" class="float-label">WhatsApp <span class="float-req">*</span></label>
+          <p class="text-xs text-red-500 mt-1 hidden" id="tel-err">Campo obrigatório</p>
+        </div>
+        <div class="float-group">
+          <input id="email" name="email" type="email" required placeholder=" " class="float-input">
+          <label for="email" class="float-label">E-mail <span class="float-req">*</span></label>
+          <p class="text-xs text-red-500 mt-1 hidden" id="email-err">E-mail inválido</p>
+        </div>
+      </div>
+
+      <!-- Entidade -->
+      <div>
+        <label class="block text-xs font-600 text-gray-400 uppercase tracking-widest mb-2" for="entidade">
+          Entidade <span class="text-gold">*</span>
+        </label>
+        <select id="entidade" name="entidade" required class="form-field w-full px-4 py-3.5 text-sm cursor-pointer">
+          <option value="" disabled selected>Selecione sua entidade</option>
+          <option value="ASPJ-PE">ASPJ-PE</option>
+          <option value="outra">Outra entidade</option>
+        </select>
+        <div id="outra-entidade-wrap" class="mt-3 hidden">
+          <input id="outra-entidade" name="outra_entidade" type="text"
+                 placeholder="Digite o nome da sua entidade"
+                 class="form-field w-full px-4 py-3.5 text-sm">
+        </div>
+        <p class="text-xs text-red-500 mt-1 hidden" id="ent-err">Selecione sua entidade</p>
+      </div>
+
+      <!-- O que você quer? -->
+      <div>
+        <label class="block text-xs font-600 text-gray-400 uppercase tracking-widest mb-3">
+          O que você quer? <span class="text-gold">*</span>
+        </label>
+        <div class="space-y-2" id="intencao-group">
+          <div>
+            <input type="checkbox" id="check1" name="intencao" value="consultor" class="custom-check">
+            <label for="check1" class="check-label">
+              <span class="check-box">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+              </span>
+              <span class="text-sm text-gray-300">Quero falar com um consultor (para tirar dúvidas)</span>
+            </label>
+          </div>
+          <div>
+            <input type="checkbox" id="check2" name="intencao" value="carta" class="custom-check">
+            <label for="check2" class="check-label">
+              <span class="check-box">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+              </span>
+              <span class="text-sm text-gray-300">Quero emitir minha Carta de Desconto (estou pronto!)</span>
+            </label>
+          </div>
+          <div>
+            <input type="checkbox" id="check3" name="intencao" value="simulacao" class="custom-check">
+            <label for="check3" class="check-label">
+              <span class="check-box">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+              </span>
+              <span class="text-sm text-gray-300">Quero simular um modelo específico (Onix, Tracker, etc.)</span>
+            </label>
+          </div>
+          <div>
+            <input type="checkbox" id="check4" name="intencao" value="posvenda" class="custom-check">
+            <label for="check4" class="check-label">
+              <span class="check-box">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+              </span>
+              <span class="text-sm text-gray-300">Tenho dúvida sobre os benefícios de pós-venda</span>
+            </label>
+          </div>
+        </div>
+        <p class="text-xs text-red-500 mt-1 hidden" id="int-err">Selecione ao menos uma opção</p>
+      </div>
+
+      <!-- Submit -->
+      <div class="pt-2">
+        <button type="submit" id="submit-btn"
+                class="btn-primary w-full font-cond text-xl font-800 uppercase tracking-wider py-5 flex items-center justify-center gap-3">
+          <svg id="submit-icon" class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+          <svg id="loading-icon" class="w-5 h-5 flex-shrink-0 hidden animate-spin" viewBox="0 0 24 24" fill="none">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
+          </svg>
+          <span id="submit-label">Quero Meu Atendimento Prioritário</span>
+        </button>
+
+        <p class="text-[11px] text-gray-600 text-center mt-3">
+          Seus dados são seguros. Você receberá contato em até 24h.<br>
+          Respeitamos sua privacidade e a política de dados da ASPJ-PE (LGPD).
+        </p>
+      </div>
+    </form>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     FAQ
+════════════════════════════════════════════════ -->
+<section id="faq" class="py-24 bg-page-bg relative">
+  <div class="max-w-3xl mx-auto px-5">
+
+    <!-- Header -->
+    <div class="text-center mb-14 reveal">
+      <span class="font-cond text-xs font-700 text-gold uppercase tracking-[0.2em]">Tire suas dúvidas</span>
+      <h2 class="font-cond font-900 uppercase text-white mt-2 text-[clamp(1.8rem,4vw,3rem)] leading-tight">
+        Dúvidas? <span class="text-gold">A Gente Resolve.</span>
+      </h2>
+    </div>
+
+    <!-- Accordion -->
+    <div class="space-y-3 reveal">
+
+      <div class="faq-item cursor-pointer" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between p-5 gap-4">
+          <p class="font-cond text-base font-700 text-white uppercase tracking-wide">Como solicitar a Carta de Desconto?</p>
+          <svg class="faq-arrow w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+        <div class="faq-body">
+          <p class="px-5 pb-5 text-sm text-gray-400 leading-relaxed">
+            Você precisa solicitar ao RH da ASPJ-PE. O RH acessa um portal exclusivo e emite sua carta em minutos. Não há custo, não há burocracia. Simplesmente solicite!
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item cursor-pointer" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between p-5 gap-4">
+          <p class="font-cond text-base font-700 text-white uppercase tracking-wide">Quanto tempo leva tudo isso?</p>
+          <svg class="faq-arrow w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+        <div class="faq-body">
+          <p class="px-5 pb-5 text-sm text-gray-400 leading-relaxed">
+            Do pedido da carta ao faturamento do carro, a maioria das pessoas consegue em 2 a 4 semanas. A emissão da carta é instantânea. A compra depende apenas da sua velocidade em escolher o modelo e negociar com nosso consultor.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item cursor-pointer" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between p-5 gap-4">
+          <p class="font-cond text-base font-700 text-white uppercase tracking-wide">Qual documento preciso na concessionária?</p>
+          <svg class="faq-arrow w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+        <div class="faq-body">
+          <div class="px-5 pb-5">
+            <p class="text-sm text-gray-400 leading-relaxed mb-3">Você precisa apresentar:</p>
+            <ul class="space-y-2">
+              <li class="flex items-start gap-2 text-sm text-gray-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0 mt-1.5"></span>
+                Sua Carta de Desconto (emitida pelo RH)
+              </li>
+              <li class="flex items-start gap-2 text-sm text-gray-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0 mt-1.5"></span>
+                Um comprovante de vínculo com a ASPJ-PE (holerite, carteira de associado ou equivalente)
+              </li>
+            </ul>
+            <p class="text-sm text-gray-400 mt-3">Pronto! Com esses dois documentos você já aplica o desconto.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item cursor-pointer" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between p-5 gap-4">
+          <p class="font-cond text-base font-700 text-white uppercase tracking-wide">Posso negociar mais do que o desconto oferece?</p>
+          <svg class="faq-arrow w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+        <div class="faq-body">
+          <p class="px-5 pb-5 text-sm text-gray-400 leading-relaxed">
+            SIM! O desconto é cumulativo. Você pode negociar com nosso vendedor para tentar outras promoções ou ofertas que possamos ter naquele mês. Quanto melhor sua negociação, melhor sua economia.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item cursor-pointer" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between p-5 gap-4">
+          <p class="font-cond text-base font-700 text-white uppercase tracking-wide">O desconto é válido em todos os modelos Chevrolet?</p>
+          <svg class="faq-arrow w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+        <div class="faq-body">
+          <p class="px-5 pb-5 text-sm text-gray-400 leading-relaxed">
+            Sim! Toda a linha Chevrolet 0km participa do programa — desde o Onix (mais acessível) até modelos como S10 e Equinox.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item cursor-pointer" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between p-5 gap-4">
+          <p class="font-cond text-base font-700 text-white uppercase tracking-wide">Como funciona o Programa Embaixador?</p>
+          <svg class="faq-arrow w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+        <div class="faq-body">
+          <p class="px-5 pb-5 text-sm text-gray-400 leading-relaxed">
+            Quando você indica alguém que compra conosco, você escolhe entre R$ 250 no PIX (imediatamente após o faturamento) ou R$ 400 em Crédito (sem validade, para seu próximo carro). Sem limite — você pode indicar quantas pessoas quiser.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item cursor-pointer" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between p-5 gap-4">
+          <p class="font-cond text-base font-700 text-white uppercase tracking-wide">Por quanto tempo o desconto é válido?</p>
+          <svg class="faq-arrow w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+        <div class="faq-body">
+          <p class="px-5 pb-5 text-sm text-gray-400 leading-relaxed">
+            O desconto é permanente, enquanto você for membro da ASPJ-PE. Se você sair da entidade, o programa se encerra. A política segue as regras oficiais da Chevrolet.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item cursor-pointer" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between p-5 gap-4">
+          <p class="font-cond text-base font-700 text-white uppercase tracking-wide">E depois que compro? Tenho vantagens também?</p>
+          <svg class="faq-arrow w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+        <div class="faq-body">
+          <div class="px-5 pb-5">
+            <p class="text-sm text-gray-400 leading-relaxed mb-3">Sim! Você ganha:</p>
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-sm text-gray-400"><span class="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0"></span>1ª Revisão: 15% OFF</li>
+              <li class="flex items-center gap-2 text-sm text-gray-400"><span class="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0"></span>2ª Revisão: 20% OFF</li>
+              <li class="flex items-center gap-2 text-sm text-gray-400"><span class="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0"></span>3ª em diante: 25% OFF</li>
+              <li class="flex items-center gap-2 text-sm text-gray-400"><span class="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0"></span>Acessórios: 15% OFF</li>
+              <li class="flex items-center gap-2 text-sm text-gray-400"><span class="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0"></span>Atendimento em até 48h</li>
+            </ul>
+            <p class="text-sm text-gray-400 mt-3">Essas vantagens duram enquanto você for cliente Pedragon.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item cursor-pointer" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between p-5 gap-4">
+          <p class="font-cond text-base font-700 text-white uppercase tracking-wide">Meus dados estão seguros?</p>
+          <svg class="faq-arrow w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+        <div class="faq-body">
+          <p class="px-5 pb-5 text-sm text-gray-400 leading-relaxed">
+            Seus dados são protegidos conforme a Lei Geral de Proteção de Dados Pessoais (LGPD) do Brasil. Usamos seus dados apenas para o programa e para facilitar o atendimento. Respeitamos completamente sua privacidade.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item cursor-pointer" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between p-5 gap-4">
+          <p class="font-cond text-base font-700 text-white uppercase tracking-wide">Posso desistir a qualquer momento?</p>
+          <svg class="faq-arrow w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+        <div class="faq-body">
+          <p class="px-5 pb-5 text-sm text-gray-400 leading-relaxed">
+            Sim. Você não tem nenhuma obrigação. Se não quiser prosseguir, simplesmente não compra. Sem penalidades, sem contratos, sem surpresas.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Final CTA -->
+    <div class="mt-14 text-center reveal">
+      <p class="text-gray-500 text-sm mb-5">Ainda tem dúvidas? Fale direto com a gente.</p>
+      <a href="#formulario" class="btn-primary font-cond text-lg font-800 uppercase tracking-wider px-10 py-5 inline-flex items-center gap-3">
+        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+        </svg>
+        Falar com um Consultor
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer class="bg-section-bg border-t border-border-dim py-14">
+  <div class="max-w-7xl mx-auto px-5">
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+
+      <!-- Brand -->
+      <div>
+        <div class="mb-4">
+          <img src="Public/Logo Pedragon.png" alt="Programa Amigo Pedragon" class="h-12 w-auto">
+        </div>
+        <p class="text-xs text-gray-600 leading-relaxed max-w-xs">
+          Benefício exclusivo para membros da ASPJ-PE. Desconto direto Chevrolet + vantagens de pós-venda que você não encontra em nenhum outro lugar.
+        </p>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="font-cond text-sm font-700 text-gray-400 uppercase tracking-widest mb-5">Contato</h4>
+        <div class="space-y-3">
+          <!-- WhatsApp — substitua pelo número real -->
+          <a href="https://wa.me/558100000000" target="_blank" rel="noopener"
+             class="flex items-center gap-3 text-sm text-gray-400 hover:text-white transition-colors cursor-pointer group">
+            <div class="w-8 h-8 bg-green-900 bg-opacity-30 border border-green-800 flex items-center justify-center group-hover:border-green-500 transition-colors">
+              <svg class="w-4 h-4 text-green-400" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-white text-xs font-500">(81) [número aqui]</div>
+              <div class="text-[10px] text-gray-600">Resposta em até 2 horas</div>
+            </div>
+          </a>
+          <!-- Email — substitua pelo e-mail real -->
+          <a href="mailto:contato@pedragon.com.br"
+             class="flex items-center gap-3 text-sm text-gray-400 hover:text-white transition-colors cursor-pointer group">
+            <div class="w-8 h-8 bg-blue-900 bg-opacity-30 border border-blue-800 flex items-center justify-center group-hover:border-blue-500 transition-colors">
+              <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-white text-xs font-500">contato@pedragon.com.br</div>
+              <div class="text-[10px] text-gray-600">Resposta em até 24h</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h4 class="font-cond text-sm font-700 text-gray-400 uppercase tracking-widest mb-5">Navegação</h4>
+        <ul class="space-y-2">
+          <li><a href="#hero" class="text-sm text-gray-500 hover:text-white transition-colors cursor-pointer">Início</a></li>
+          <li><a href="#como-funciona" class="text-sm text-gray-500 hover:text-white transition-colors cursor-pointer">Como Funciona</a></li>
+          <li><a href="#beneficios" class="text-sm text-gray-500 hover:text-white transition-colors cursor-pointer">Benefícios</a></li>
+          <li><a href="#embaixador" class="text-sm text-gray-500 hover:text-white transition-colors cursor-pointer">Indique e Ganhe</a></li>
+          <li><a href="#formulario" class="text-sm text-gray-500 hover:text-white transition-colors cursor-pointer">Formulário</a></li>
+          <li><a href="#faq" class="text-sm text-gray-500 hover:text-white transition-colors cursor-pointer">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gold-line"></div>
+
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-[11px] text-gray-700">
+        &copy; 2026 Pedragon Chevrolet &nbsp;&middot;&nbsp; Benefício exclusivo ASPJ-PE &nbsp;&middot;&nbsp; Proteção LGPD
+      </p>
+      <p class="text-[11px] text-gray-700">
+        Programa Amigo Chevrolet &middot; Todos os direitos reservados
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════════════
+     WHATSAPP FLOATING BUTTON
+     Substitua o número pelo número real da Pedragon
+════════════════════════════════════════════════ -->
+<a href="https://wa.me/558100000000?text=Ol%C3%A1!%20Sou%20membro%20da%20ASPJ-PE%20e%20quero%20saber%20mais%20sobre%20o%20Programa%20Amigo%20Pedragon."
+   target="_blank" rel="noopener"
+   class="wa-float fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center"
+   aria-label="Falar no WhatsApp">
+  <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+
+<!-- ════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════ -->
+<script>
+  /* ── Navbar scroll effect ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* ── Mobile nav toggle ── */
+  function toggleNav() {
+    const menu = document.getElementById('mobile-menu');
+    const open = document.getElementById('icon-open');
+    const close = document.getElementById('icon-close');
+    const isOpen = menu.classList.toggle('open');
+    open.classList.toggle('hidden', isOpen);
+    close.classList.toggle('hidden', !isOpen);
+  }
+  function closeNav() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.getElementById('icon-open').classList.remove('hidden');
+    document.getElementById('icon-close').classList.add('hidden');
+  }
+
+  /* ── FAQ accordion ── */
+  function toggleFaq(item) {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  /* ── Prize card selection ── */
+  function selectPrize(card) {
+    document.querySelectorAll('.prize-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+  }
+
+  /* ── CPF / Matrícula toggle ── */
+  let idType = 'cpf';
+  function toggleIdType(type) {
+    idType = type;
+    const field = document.getElementById('id-field');
+    const btnCpf = document.getElementById('btn-cpf');
+    const btnMat = document.getElementById('btn-mat');
+    if (type === 'cpf') {
+      field.placeholder = '000.000.000-00';
+      btnCpf.classList.add('border-gold', 'bg-gold', 'text-page-bg');
+      btnCpf.classList.remove('border-border-dim', 'text-gray-400');
+      btnMat.classList.remove('border-gold', 'bg-gold', 'text-page-bg');
+      btnMat.classList.add('border-border-dim', 'text-gray-400');
+    } else {
+      field.placeholder = 'Número da matrícula / ID';
+      btnMat.classList.add('border-gold', 'bg-gold', 'text-page-bg');
+      btnMat.classList.remove('border-border-dim', 'text-gray-400');
+      btnCpf.classList.remove('border-gold', 'bg-gold', 'text-page-bg');
+      btnCpf.classList.add('border-border-dim', 'text-gray-400');
+    }
+  }
+
+  /* ── Entidade dropdown — show free field when "Outra" ── */
+  document.getElementById('entidade').addEventListener('change', function() {
+    document.getElementById('outra-entidade-wrap').classList.toggle('hidden', this.value !== 'outra');
+  });
+
+  /* ── Phone mask ── */
+  document.getElementById('telefone').addEventListener('input', function() {
+    let v = this.value.replace(/\D/g, '').slice(0, 11);
+    if (v.length >= 11) v = v.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+    else if (v.length >= 7) v = v.replace(/^(\d{2})(\d{4,5})(\d{0,4})$/, '($1) $2-$3');
+    else if (v.length >= 3) v = v.replace(/^(\d{2})(\d+)$/, '($1) $2');
+    this.value = v;
+  });
+
+  /* ── Form validation & submit ── */
+  function handleSubmit(e) {
+    e.preventDefault();
+    let valid = true;
+
+    const fields = [
+      { id: 'nome', errId: 'nome-err', check: v => v.trim().length >= 3 },
+      { id: 'id-field', errId: 'id-err', check: v => v.trim().length >= 3 },
+      { id: 'telefone', errId: 'tel-err', check: v => v.replace(/\D/g,'').length >= 10 },
+      { id: 'email', errId: 'email-err', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+      { id: 'entidade', errId: 'ent-err', check: v => v !== '' },
+    ];
+
+    fields.forEach(({id, errId, check}) => {
+      const el = document.getElementById(id);
+      const err = document.getElementById(errId);
+      const ok = check(el.value);
+      err.classList.toggle('hidden', ok);
+      el.style.borderColor = ok ? '' : '#EF4444';
+      if (!ok) valid = false;
+    });
+
+    const checks = document.querySelectorAll('input[name="intencao"]:checked');
+    const intErr = document.getElementById('int-err');
+    if (checks.length === 0) { intErr.classList.remove('hidden'); valid = false; }
+    else intErr.classList.add('hidden');
+
+    if (!valid) return;
+
+    /* Loading state */
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    document.getElementById('submit-icon').classList.add('hidden');
+    document.getElementById('loading-icon').classList.remove('hidden');
+    document.getElementById('submit-label').textContent = 'Enviando...';
+
+    /* Simulate submission — replace with real endpoint */
+    setTimeout(() => {
+      /* Reset form */
+      document.getElementById('lead-form').reset();
+      btn.disabled = false;
+      document.getElementById('submit-icon').classList.remove('hidden');
+      document.getElementById('loading-icon').classList.add('hidden');
+      document.getElementById('submit-label').textContent = 'Quero Meu Atendimento Prioritário';
+      /* Show toast */
+      showToast();
+      /* Scroll back to top of form */
+      document.getElementById('formulario').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 1800);
+  }
+
+  /* ── Toast ── */
+  let toastTimer;
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 5000);
+  }
+  function closeToast() {
+    document.getElementById('toast').classList.remove('show');
+    clearTimeout(toastTimer);
+  }
+
+  /* ── Parallax JS (funciona com overflow:hidden) ── */
+  const parallaxBg = document.querySelector('.parallax-bg');
+  const economiaSection = document.getElementById('economia');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (parallaxBg && economiaSection && !prefersReduced) {
+    const updateParallax = () => {
+      const rect = economiaSection.getBoundingClientRect();
+      const viewH = window.innerHeight;
+      // progress: -1 (seção abaixo) → 0 (centro) → 1 (seção acima)
+      const progress = (viewH / 2 - (rect.top + rect.height / 2)) / (viewH + rect.height) * 2;
+      const shift = progress * 60; // px de deslocamento
+      parallaxBg.style.transform = `translateY(${shift}px)`;
+    };
+    window.addEventListener('scroll', updateParallax, { passive: true });
+    updateParallax();
+  }
+
+  /* ── Reading progress bar ── */
+  const readingBar = document.getElementById('reading-bar');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    readingBar.style.width = (scrolled / total * 100) + '%';
+  }, { passive: true });
+
+  /* ── Counter animation ── */
+  function formatMoney(n) {
+    return 'R$' + n.toLocaleString('pt-BR');
+  }
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const isMoney = el.dataset.format === 'money';
+    const duration = 1400;
+    const start = performance.now();
+    const update = (now) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(eased * target);
+      el.textContent = isMoney
+        ? formatMoney(current)
+        : prefix + current.toLocaleString('pt-BR') + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  }
+
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !e.target.dataset.counted) {
+        e.target.dataset.counted = '1';
+        animateCounter(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.counter').forEach(el => counterObs.observe(el));
+
+  /* ── Floating label: update id-label text on toggle ── */
+  const origToggleIdType = toggleIdType;
+  function toggleIdType(type) {
+    origToggleIdType(type);
+    const lbl = document.getElementById('id-label');
+    if (lbl) lbl.childNodes[0].textContent = type === 'cpf' ? 'CPF ' : 'Matrícula/ID ';
+  }
+
+  /* ── Scroll reveal ── */
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); } });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+</script>
+
+</body>
+</html>
